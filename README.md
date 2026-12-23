@@ -14,32 +14,20 @@ and no file is uploaded anywhere.
 2. Check the parts and the height. Untick what should not be printed, such as
    a glass lens over an eye. Parts that look see-through start unticked.
 3. **Make it printable.** Overlapping and open pieces become one solid.
-4. Choose how many colours to keep, and click a colour to match your filament.
-5. **Save 3MF** for a slicer that reads standard 3MF colours, or **Save STL**
+4. **Save 3MF** for a slicer that reads standard 3MF colours, or **Save STL**
    for the shape alone.
-6. The trash can clears the page for the next model. Your own files are not
+5. The trash can clears the page for the next model. Your own files are not
    touched.
+6. If the file have multiple colour mappings such as a shiny pokemon, the 
+   file naming of shiny vs none is the same, just a difference in directory.
 
 | Setting | What it does |
-| --- | --- |
 | Detail | The grid the solid is built on. Smaller follows the model closer, and takes longer and more memory. |
 | Thinnest sheet | How thick to make surfaces that have no thickness of their own. |
 | Colours | How many colours the textures are gathered into. |
 | Smallest patch | Colour patches smaller than this take the colour round them. |
 
-## Put it on GitHub Pages
-
-There is nothing to build.
-
-1. Make a new repository on GitHub and upload everything in this folder, so
-   that `index.html` is at the top. Do not upload models or textures you have
-   no right to share.
-2. In the repository: **Settings → Pages → Deploy from a branch**, choose
-   `main` and `/ (root)`, and save.
-3. After a minute or so the page is at
-   `https://<your name>.github.io/<repository>/`.
-
-To run it on your own computer, serve the folder and open the address shown,
+To run it on your own computer, download the repository folder and open the address shown,
 for example with `npx http-server`. Opening `index.html` by double-clicking
 does not work: browsers block page modules from plain files.
 
