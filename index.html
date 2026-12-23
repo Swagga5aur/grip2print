@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grip2print</title>
+<meta name="description" content="Turn a .dae or .obj model and its textures into a sealed, coloured 3MF for 3D printing. Runs in your browser.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M8 1l6 3.5v7L8 15l-6-3.5v-7z' fill='%23d9552b'/></svg>">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/controls/OrbitControls.js": "./vendor/three/OrbitControls.js" } }</script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<aside>
+  <header>
+    <h1>grip2print</h1>
+    <p>From a .dae or .obj model and its textures to a coloured 3MF you can print.</p>
+  </header>
+
+  <section>
+    <div class="buttons">
+      <button type="button" data-pick="pick-folder">Open a folder</button>
+      <button type="button" data-pick="pick-files">Open files</button>
+      <button type="button" id="clear" title="Clear everything and start over" aria-label="Clear everything and start over" hidden>
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M6 4.5v-2h4v2M4 4.5l.6 9h6.8l.6-9M6.8 7v4M9.2 7v4"/></svg>
+      </button>
+    </div>
+    <input id="pick-folder" type="file" webkitdirectory multiple hidden>
+    <input id="pick-files" type="file" multiple accept=".dae,.obj,.mtl,.png,.jpg,.jpeg,.webp,.bmp,.gif" hidden>
+    <p id="which-row" class="field" hidden><label for="which">Model</label><select id="which"></select></p>
+  </section>
+
+  <p id="message" role="status" hidden></p>
+
+  <div id="controls" hidden>
+    <section>
+      <h2>Parts and size</h2>
+      <ul id="materials"></ul>
+      <p id="set-row" class="field" hidden><label for="set">Textures</label><select id="set"></select></p>
+      <button type="button" id="flip" class="link">Colours in the wrong places? Flip the textures</button>
+      <div class="field"><span>Turn</span>
+        <span class="buttons tight">
+          <button type="button" id="turn-x" title="A quarter turn about X">X</button>
+          <button type="button" id="turn-y" title="A quarter turn about Y">Y</button>
+          <button type="button" id="turn-z" title="A quarter turn about Z">Z</button>
+        </span>
+      </div>
+      <p class="field"><label for="height">Height, mm</label><input id="height" type="number" min="1" max="2000" step="1" value="100"></p>
+      <p id="size" class="hint"></p>
+    </section>
+
+    <section>
+      <h2>Solid</h2>
+      <p class="field"><label for="step">Detail, mm</label><input id="step" type="number" min="0.1" max="5" step="0.05" value="0.3"></p>
+      <p class="field"><label for="wall">Thinnest sheet, mm</label><input id="wall" type="number" min="0" max="10" step="0.1" value="0.8"></p>
+      <p class="hint">Flat sheets with no thickness, such as fins and straps, are made this thick.</p>
+      <button type="button" id="make" class="primary wide">Make it printable</button>
+    </section>
+
+    <section id="result" hidden>
+      <h2>Result</h2>
+      <ul id="facts"></ul>
+      <p class="field"><label for="count">Colours</label><span class="slide"><input id="count" type="range" min="1" max="16" value="6"><output id="count-shown" for="count">6</output></span></p>
+      <ul id="palette"></ul>
+      <p class="hint">Click a colour to match it to your filament.</p>
+      <p class="field"><label for="patch">Smallest patch, mm²</label><input id="patch" type="number" min="0" max="100" step="0.5" value="1.5"></p>
+      <p id="stale" class="warn" hidden>The settings have changed. Make it again to save.</p>
+      <div class="buttons">
+        <button type="button" id="save-3mf" class="primary">Save 3MF</button>
+        <button type="button" id="save-stl" title="The shape without its colours">Save STL</button>
+      </div>
+    </section>
+  </div>
+
+  <footer>Your files stay on your computer: nothing is uploaded.</footer>
+</aside>
+
+<main>
+  <div id="view"></div>
+  <div id="empty">
+    <h2>Drop a folder here</h2>
+    <p>One with a .dae or .obj file and its pictures (PNG or JPG). Subfolders are searched too. If the pictures come in several versions, you can choose between them.</p>
+  </div>
+  <div id="views" class="buttons tight" hidden>
+    <button type="button" id="see-model" aria-pressed="true">Original</button>
+    <button type="button" id="see-solid" aria-pressed="false" disabled>Printable</button>
+  </div>
+  <div id="busy" role="status"><span id="busy-text"></span><progress id="bar" max="1" value="0"></progress></div>
+</main>
+<noscript>This page needs JavaScript.</noscript>
+</body>
+</html>

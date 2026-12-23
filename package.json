@@ -1,0 +1,10 @@
+{
+  "name": "grip2print",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turns a COLLADA model and its textures into a sealed, coloured 3MF for 3D printing, in the browser.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/core.test.js"
+  }
+}
