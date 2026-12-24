@@ -414,6 +414,18 @@ for (const id of ['pick-files', 'pick-folder']) {
 }
 for (const b of document.querySelectorAll('[data-pick]')) b.addEventListener('click', () => $(b.dataset.pick).click())
 
+// Support me closes on a click elsewhere, on Escape, and once a link is taken.
+const support = $('support')
+addEventListener('pointerdown', (e) => {
+  if (!support.contains(e.target)) support.open = false
+}, true)
+addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || !support.open) return
+  support.open = false
+  support.querySelector('summary').focus()
+})
+for (const a of support.querySelectorAll('a')) a.addEventListener('click', () => (support.open = false))
+
 addEventListener('dragover', (e) => {
   e.preventDefault()
   document.body.classList.add('dropping')
